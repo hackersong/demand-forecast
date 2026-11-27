@@ -117,7 +117,11 @@ python manage.py runserver
 
 The app is served at <http://127.0.0.1:8000/>. Every page except the login page
 requires authentication (`LoginRequiredMiddleware`), so log in with the
-superuser created above.
+superuser created above. Other users can register themselves at
+`/user/register/` (they start as read-only viewers); the superuser can assign
+roles on the admin-only user & role management page. To avoid interpreter
+mistakes you can also start the server with `./run.sh`, which always uses the
+project virtualenv.
 
 Sample files for a first test run are generated locally - no customer data is
 committed to the repository:

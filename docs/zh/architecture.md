@@ -141,4 +141,5 @@ AJAX 接口统一返回 `{"success": true|false, ...}` 形式的 JSON。
 
 * LSTM / DeepAR 属于参考实现，未做深度调优。
 * `forecast_period` 最多支持 24 个月，但部分模型实现内部仍固定生成 12 个月。
-* 目前缺少自动化测试，主要依赖 `python manage.py check` 与人工冒烟验证。
+* 自动化测试（52 项：页面级功能测试 + 服务层单元测试）已在 CI 中运行
+  （Python 3.11–3.13 矩阵 + Docker 镜像构建），但页面覆盖率仍不完整。

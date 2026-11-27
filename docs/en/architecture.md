@@ -151,8 +151,9 @@ The AJAX endpoints return `{"success": true|false, ...}` JSON.
 ## 8. Known limitations
 
 * LSTM / DeepAR are reference implementations, not tuned models.
-* `user_management` and `SystemLog` are placeholders.
+* `SystemLog` is defined but not written to yet.
 * `forecast_period` is configurable up to 24 months while several model
   implementations still generate a fixed 12-month horizon.
-* There is no automated test suite yet; `python manage.py check` and a manual
-  smoke test are the current safety net.
+* The automated suite (52 tests: page-level functional tests plus
+  service-layer unit tests) runs in CI across Python 3.11–3.13 and a Docker
+  image build, but page coverage is not exhaustive yet.

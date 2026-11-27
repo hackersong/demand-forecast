@@ -99,6 +99,7 @@ All pages below run on the bundled synthetic sample data
 | **Model Training** (`/model/`) | Train 14 algorithms per region × product combination, keep the best one, auto-recover from overfitting |
 | **Demand Forecast** (`/forecast/`) | Run forecasts with the auto-matched or a manually selected model, manually adjust values, export to Excel |
 | **What-If Analysis** (`/forecast/what-if/`) | Simulate the sales impact of a promotion change using promotion elasticity |
+| **Accounts & Roles** (`/user/`) | Self-service registration, admin / planner / viewer roles, write protection, password change and reset |
 
 Additional highlights
 
@@ -112,6 +113,9 @@ Additional highlights
   category levels, with automatic SKU-level fallback.
 * **Promotion elasticity** — elasticity is derived from history and can be
   overridden for What-If simulations.
+* **Role-based access control** — users register themselves as read-only
+  viewers; uploading data, training models and adjusting forecasts require the
+  planner or admin role, managed on an admin-only user & role page.
 * **Multilingual UI** — English (default), 中文, Français, Deutsch, Español and
   日本語. Each language is listed under its own name in the switcher at the top
   right, and dates are localised as well (`2025年1月15日`, `Jan. 15, 2025`,
@@ -242,13 +246,10 @@ demand_forecast/
 
 Honest about what is not finished yet — issues and PRs are welcome on all of them:
 
-* `user_management` is a placeholder: registration, dashboard and permission
-  pages render but do not implement full account management yet.
 * `SystemLog` is defined but not written to anywhere yet.
-* The forecasting code lives in `apps/model_training/views.py`; splitting it
-  into a service layer is planned.
 * LSTM and DeepAR are reference implementations rather than tuned models.
-* No Docker image yet.
+* The password reset email needs a real SMTP backend in production
+  (`DJANGO_EMAIL_BACKEND`); development prints the link to the console.
 
 ## Contributing
 

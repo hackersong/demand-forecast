@@ -69,12 +69,26 @@ A forecast can be saved as a *scenario* and reloaded later from
 * The result shows baseline total sales, What-If total sales, the month-by-month
   comparison chart and the affected regions.
 
+## 6. Accounts, roles and passwords (`/user/`)
+
+* **Register** at `/user/register/` — new accounts start as read-only viewers.
+* **Roles**: admin, planner, viewer. Uploading or editing data, training
+  models, adjusting forecasts and refreshing models require the planner or
+  admin role; browsing, forecasting and exporting are open to everyone who is
+  logged in.
+* **User & role management** (`/user/permissions/`, admin only) — assign roles
+  and deactivate users. You cannot remove your own admin role.
+* **Dashboard** (`/user/dashboard/`) — shows your role and what it allows.
+* **Passwords**: change at `/user/password/change/`; reset via the link on the
+  login page (the reset email is printed to the console unless
+  `DJANGO_EMAIL_BACKEND` points to a real SMTP backend).
+
 ## Language switch
 
-The selector at the bottom of the sidebar (or on the login page) switches the UI
-between English and Simplified Chinese. The choice is stored in the
-`django_language` cookie, so it survives navigation and new sessions.
-See [i18n.md](i18n.md) for details.
+The selector in the top right corner (or on the login page) switches the UI
+between English, 中文, Français, Deutsch, Español and 日本語. The choice is
+stored in the `django_language` cookie, so it survives navigation and new
+sessions. See [i18n.md](i18n.md) for details.
 
 ## Tips
 
